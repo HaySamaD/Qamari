@@ -1,0 +1,40 @@
+name: Syntax or UI Bug Report
+description: Report a highlighting mismatch, contrast issue, or workbench UI glitch in Qamari.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: variant
+    attributes:
+      label: Theme Variant
+      options:
+        - Qamari (Regular)
+        - Qamari Italic
+        - Both
+    validations:
+      required: true
+  - type: input
+    id: language
+    attributes:
+      label: Language / File Type
+      placeholder: "e.g., Python, TypeScript, Rust, C, CSS, YAML"
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the highlighting or UI issue clearly.
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Token Scope (Optional)
+      description: Run "Developer: Inspect Editor Tokens and Scopes" in VS Code and paste the scope here.
+      render: text
+  - type: textarea
+    id: screenshot
+    attributes:
+      label: Screenshot
+      description: Drag and drop a screenshot showing the issue.

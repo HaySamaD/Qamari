@@ -2,6 +2,7 @@
 .github/**
 .gitignore
 .vscodeignore
+CONTRIBUTING.md
 src/**
 samples/**
 build_vsix.py
