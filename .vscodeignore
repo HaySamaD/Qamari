@@ -1,5 +1,9 @@
 .git/**
+.github/**
 .gitignore
 .vscodeignore
+src/**
+samples/**
 build_vsix.py
 *.vsix
+__pycache__/**

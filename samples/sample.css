@@ -1,0 +1,17 @@
+/* Visual QA sample for CSS selectors, pseudo-classes, properties, and values */
+body {
+  background-color: #1c2130;
+  color: #e2e8f2;
+  display: grid;
+}
+
+#app-shell {
+  min-height: 100vh;
+  padding: 24px;
+}
+
+.qamari-card:hover::before {
+  border-color: #5ea8ff;
+  opacity: 0.95;
+  transition: opacity 150ms ease-in-out;
+}

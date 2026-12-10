@@ -1,8 +1,8 @@
 {
   "name": "qamari-theme",
   "displayName": "Qamari",
-  "description": "A deep midnight-blue dark theme with vivid semantic syntax highlighting and full italic styling.",
-  "version": "1.0.0",
+  "description": "A deep midnight-blue dark theme for VS Code with vivid multi-language semantic highlighting, available in Regular and Italic variants.",
+  "version": "1.1.0",
   "publisher": "aryahi",
   "author": {
     "name": "Abdellah Ryahi",
@@ -30,7 +30,11 @@
     "midnight",
     "blue",
     "italic",
+    "regular",
+    "semantic",
     "python",
+    "typescript",
+    "rust",
     "qamari"
   ],
   "engines": {
@@ -42,9 +46,16 @@
   "contributes": {
     "themes": [
       {
+        "id": "qamari",
         "label": "Qamari",
         "uiTheme": "vs-dark",
         "path": "./themes/qamari-theme.json"
+      },
+      {
+        "id": "qamari-italic",
+        "label": "Qamari Italic",
+        "uiTheme": "vs-dark",
+        "path": "./themes/qamari-italic-theme.json"
       }
     ]
   }
