@@ -1,4 +1,4 @@
-﻿"""Build a standalone .vsix package for the Lunaris VS Code theme."""
+﻿"""Build a standalone .vsix package for the Qamari VS Code theme."""
 
 import json
 import zipfile
@@ -20,7 +20,7 @@ def main() -> None:
     repo_url = pkg.get("repository", {}).get("url", "")
     bugs_url = pkg.get("bugs", {}).get("url", "")
 
-    raw_base = "https://raw.githubusercontent.com/HaySamaD/Lunaris/main/assets/"
+    raw_base = "https://raw.githubusercontent.com/HaySamaD/Qamari/main/assets/"
     readme_text = (ROOT / "README.md").read_text(encoding="utf-8")
     readme_text = readme_text.replace('src="assets/', f'src="{raw_base}').replace("](assets/", f"]({raw_base}")
 
@@ -72,7 +72,7 @@ def main() -> None:
         "LICENSE",
         "assets/icon.png",
         "assets/preview.png",
-        "themes/lunaris-theme.json",
+        "themes/qamari-theme.json",
     ]
 
     vsix_path = ROOT / f"{name}-{version}.vsix"

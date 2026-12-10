@@ -1,6 +1,6 @@
 <div align="center">
-  <img src="assets/icon.png" alt="Lunaris Logo" width="128" height="128" />
-  <h1>Lunaris</h1>
+  <img src="assets/icon.png" alt="Qamari Logo" width="128" height="128" />
+  <h1>Qamari</h1>
   <p><strong>A deep midnight-blue dark theme for Visual Studio Code with vivid semantic syntax highlighting and full italic styling.</strong></p>
 
   <p>
@@ -14,7 +14,7 @@
 
 ## Preview
 
-![Lunaris Theme Preview](assets/preview.png)
+![Qamari Preview](assets/preview.png)
 
 > Shown with **JetBrainsMono Nerd Font**, font ligatures enabled, and Python semantic highlighting.
 
@@ -54,22 +54,22 @@
 ## Installation
 
 ### Option 1: Install from `.vsix` Release
-1. Download the latest `lunaris-theme-x.y.z.vsix` file from the [Releases](https://github.com/HaySamaD/Lunaris/releases) page.
+1. Download the latest `qamari-theme-x.y.z.vsix` file from the [Releases](https://github.com/HaySamaD/Qamari/releases) page.
 2. Install it via terminal:
    ```bash
-   code --install-extension lunaris-theme-1.0.0.vsix
+   code --install-extension qamari-theme-1.0.0.vsix
    ```
    Or in VS Code: open **Extensions** (`Ctrl+Shift+X`) -> click the **`...`** menu -> **Install from VSIX...**.
 
 ### Option 2: Build from Source (Python 3, no Node.js required)
 ```bash
-git clone https://github.com/HaySamaD/Lunaris.git
-cd Lunaris
+git clone https://github.com/HaySamaD/Qamari.git
+cd Qamari
 python build_vsix.py
-code --install-extension lunaris-theme-1.0.0.vsix --force
+code --install-extension qamari-theme-1.0.0.vsix --force
 ```
 
-Then activate the theme via `Ctrl+K Ctrl+T` -> select **Lunaris**.
+Then activate the theme via `Ctrl+K Ctrl+T` -> select **Qamari**.
 
 ---
 
@@ -79,7 +79,7 @@ For the exact look shown in the preview:
 
 ```json
 {
-    "workbench.colorTheme": "Lunaris",
+    "workbench.colorTheme": "Qamari",
     "editor.fontFamily": "'JetBrainsMono Nerd Font', Consolas, 'Courier New', monospace",
     "editor.fontLigatures": true,
     "editor.semanticHighlighting.enabled": "configuredByTheme",
