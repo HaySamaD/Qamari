@@ -4,7 +4,7 @@
   <p><strong>A deep midnight-blue dark theme for Visual Studio Code with studio-calibrated multi-language semantic highlighting, available in Regular and Smart Italic variants.</strong></p>
 
   <p>
-    <img src="https://img.shields.io/badge/version-1.1.0-5ea8ff?style=flat-square" alt="Version" />
+    <img src="https://img.shields.io/badge/version-1.1.1-5ea8ff?style=flat-square" alt="Version" />
     <img src="https://img.shields.io/badge/VS%20Code-%5E1.80.0-c98eff?style=flat-square" alt="VS Code Version" />
     <img src="https://img.shields.io/badge/license-MIT-a9db70?style=flat-square" alt="License" />
   </p>
@@ -32,7 +32,7 @@
 - **Deep Midnight-Blue Canvas:** Balanced dark surfaces (`#1c2130` editor, `#171b26` sidebar & terminal, `#131722` chrome) without harsh pure-black glare.
 - **Mathematically Verified Palette:** Every active token passes strict WCAG contrast checks against both editor background (`>= 5.0:1`) and active line highlight (`>= 4.5:1`), plus CIEDE2000 perceptual separation (`>= 16.0`) across 33 adjacent token pairs.
 - **Multi-Language Support:** Consistent Semantic and TextMate highlighting across Python, TypeScript/JavaScript, Rust, C/C++, Go, HTML/CSS/SCSS, JSON, YAML, TOML, and Markdown.
-- **Complete Workbench UI:** Harmonized Sticky Scroll headers, menus, command palette, legible links and ghost text, Git decorations, diagnostics, calm bracket highlights, and a full 16-color integrated terminal ANSI palette.
+- **Complete Workbench UI:** Harmonized Sticky Scroll headers, hover and autocomplete popups, menus, command palette, legible links and ghost text, Git decorations, diagnostics, calm bracket highlights, and a full 16-color integrated terminal ANSI palette.
 
 ---
 
@@ -65,23 +65,23 @@
 ## Installation
 
 ### Option 1: Install from GitHub Releases (`.vsix`)
+
 1. Download the latest `qamari-theme-*.vsix` package from [GitHub Releases](https://github.com/HaySamaD/Qamari/releases/latest).
 2. Install via terminal:
+
    ```bash
    code --install-extension qamari-theme-*.vsix
+   ```
 
-```
-
-Or in VS Code: open **Extensions** (`Ctrl+Shift+X`) → click **`...`** → **Install from VSIX...**
+   Or in VS Code: open **Extensions** (`Ctrl+Shift+X`) → click **`...`** → **Install from VSIX...**
 
 ### Option 2: Build from Source (Python 3, no Node.js required)
 
 ```bash
-git clone [https://github.com/HaySamaD/Qamari.git](https://github.com/HaySamaD/Qamari.git)
+git clone https://github.com/HaySamaD/Qamari.git
 cd Qamari
 python3 build_vsix.py
-code --install-extension qamari-theme-1.1.0.vsix --force
-
+code --install-extension qamari-theme-*.vsix --force
 ```
 
 Activate via `Ctrl+K Ctrl+T` → choose **Qamari** or **Qamari Italic**.
@@ -102,13 +102,18 @@ Qamari is tuned for **JetBrainsMono Nerd Font** with ligatures enabled:
     "editor.fontLigatures": true,
     "editor.semanticHighlighting.enabled": "configuredByTheme"
 }
-
 ```
 
 *(Switch `"workbench.colorTheme"` to `"Qamari Italic"` if you prefer selective italic emphasis.)*
 
 ---
 
+## Development & Contributing
+
+All theme files under `themes/` are generated automatically from modular Python palettes in `src/palettes/` and verified by automated WCAG contrast and CIEDE2000 perceptual separation checks before packaging. See [CONTRIBUTING.md](CONTRIBUTING.md) for architecture details and contribution guidelines.
+
+---
+
 ## License
 
-Released under the [MIT License](https://www.google.com/search?q=LICENSE).
+Released under the [MIT License](LICENSE).
