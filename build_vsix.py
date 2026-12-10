@@ -1,4 +1,4 @@
-"""Build a standalone .vsix package for the Lunaris VS Code theme."""
+﻿"""Build a standalone .vsix package for the Lunaris VS Code theme."""
 
 import json
 import zipfile
@@ -19,6 +19,10 @@ def main() -> None:
     banner_theme = pkg.get("galleryBanner", {}).get("theme", "dark")
     repo_url = pkg.get("repository", {}).get("url", "")
     bugs_url = pkg.get("bugs", {}).get("url", "")
+
+    raw_base = "https://raw.githubusercontent.com/HaySamaD/Lunaris/main/assets/"
+    readme_text = (ROOT / "README.md").read_text(encoding="utf-8")
+    readme_text = readme_text.replace('src="assets/', f'src="{raw_base}').replace("](assets/", f"]({raw_base}")
 
     content_types = """<?xml version="1.0" encoding="utf-8"?>
 <Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
@@ -64,7 +68,6 @@ def main() -> None:
 
     files_to_pack = [
         "package.json",
-        "README.md",
         "CHANGELOG.md",
         "LICENSE",
         "assets/icon.png",
@@ -76,6 +79,7 @@ def main() -> None:
     with zipfile.ZipFile(vsix_path, "w", zipfile.ZIP_DEFLATED) as zf:
         zf.writestr("[Content_Types].xml", content_types)
         zf.writestr("extension.vsixmanifest", manifest)
+        zf.writestr("extension/README.md", readme_text)
         for rel in files_to_pack:
             zf.write(ROOT / rel, f"extension/{rel}")
 
