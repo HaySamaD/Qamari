@@ -1,0 +1,51 @@
+{
+    "name": "lunaris-theme",
+    "displayName": "Lunaris",
+    "description": "A deep midnight-blue dark theme with vivid semantic syntax highlighting and full italic styling.",
+    "version": "1.0.0",
+    "publisher": "aryahi",
+    "author": {
+        "name": "Abdellah Ryahi",
+        "url": "https://github.com/HaySamaD"
+    },
+    "license": "MIT",
+    "icon": "assets/icon.png",
+    "galleryBanner": {
+        "color": "#1c2130",
+        "theme": "dark"
+    },
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/HaySamaD/Lunaris.git"
+    },
+    "bugs": {
+        "url": "https://github.com/HaySamaD/Lunaris/issues"
+    },
+    "homepage": "https://github.com/HaySamaD/Lunaris#readme",
+    "keywords": [
+        "theme",
+        "color-theme",
+        "dark",
+        "dark-theme",
+        "midnight",
+        "blue",
+        "italic",
+        "python",
+        "lunaris"
+    ],
+    "engines": {
+        "vscode": "^1.80.0"
+    },
+    "categories": [
+        "Themes"
+    ],
+    "contributes": {
+        "themes": [
+            {
+                "label": "Lunaris",
+                "uiTheme": "vs-dark",
+                "path": "./themes/lunaris-theme.json"
+            }
+        ]
+    }
+}
