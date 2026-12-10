@@ -1,0 +1,17 @@
+name: Feature or New Theme Request
+description: Suggest a new language scope, palette variant, or icon enhancement for Qamari.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Feature Summary
+      description: Describe the feature, language support, or theme variant you would like to see.
+    validations:
+      required: true
+  - type: textarea
+    id: motivation
+    attributes:
+      label: Why would this help?
+      description: Share how this improves daily coding readability or workflow.

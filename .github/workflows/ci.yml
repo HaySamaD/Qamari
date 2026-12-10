@@ -1,0 +1,30 @@
+name: CI Quality Checks
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Generate and validate palettes & themes
+        run: python3 src/generate.py
+
+      - name: Verify generated themes are up to date
+        run: git diff --exit-code themes/
+
+      - name: Build and verify VSIX package
+        run: python3 build_vsix.py

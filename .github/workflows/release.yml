@@ -20,8 +20,15 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Build VSIX package
+      - name: Verify Git tag matches package.json version
+        run: |
+          python3 -c 'import json, os; from pathlib import Path; p = json.loads(Path("package.json").read_text(encoding="utf-8-sig"))["version"]; t = os.environ["GITHUB_REF_NAME"].lstrip("v"); assert p == t, f"Tag v{t} != package.json {p}"; print(f"[OK] Tag v{t} matches package.json")'
+
+      - name: Build and validate VSIX package
         run: python3 build_vsix.py
+
+      - name: Verify generated themes match committed files
+        run: git diff --exit-code themes/
 
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
