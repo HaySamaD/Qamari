@@ -89,6 +89,17 @@ For the exact look shown in the preview:
 
 ---
 
+## Manual Installation (GitHub Releases)
+
+Download the latest `.vsix` package directly from [GitHub Releases](https://github.com/HaySamaD/Qamari/releases/latest) and install it in VS Code:
+
+1. Download `qamari-theme-*.vsix` from the latest release assets.
+2. Install via terminal:
+   ```bash
+   code --install-extension qamari-theme-*.vsix
+   ```
+   Or in VS Code: open **Extensions** (`Ctrl+Shift+X`) → click **`...`** → **Install from VSIX...**
+
 ## License
 
 Released under the [MIT License](LICENSE).
