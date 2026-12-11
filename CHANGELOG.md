@@ -5,6 +5,11 @@ All notable changes to the **Qamari** theme will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.4] - 2026-12-11
+
+### Fixed
+- Added `<GalleryFlags>Public</GalleryFlags>` to `extension.vsixmanifest` in `build_vsix.py` so the extension publishes publicly on the VS Code Marketplace.
+
 ## [1.1.3] - 2026-12-11
 
 ### Fixed
@@ -52,6 +57,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Distinct colors for decorators, parameters, built-in types, custom classes, properties, numeric prefixes (`0x`, `0b`), and language constants.
 - Custom vector circular extension icon and standalone Python `.vsix` packager.
 
+[1.1.4]: https://github.com/HaySamaD/Qamari/compare/v1.1.3...v1.1.4
 [1.1.3]: https://github.com/HaySamaD/Qamari/compare/v1.1.1...v1.1.3
 [1.1.1]: https://github.com/HaySamaD/Qamari/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/HaySamaD/Qamari/compare/v1.0.0...v1.1.0

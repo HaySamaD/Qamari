@@ -122,6 +122,7 @@ def main() -> None:
         f'    <Description xml:space="preserve">{_xml_escape(description)}</Description>',
         f"    <Tags>{_xml_escape(tags)}</Tags>",
         "    <Categories>Themes</Categories>",
+        "    <GalleryFlags>Public</GalleryFlags>",
         "    <Icon>extension/assets/icon.png</Icon>",
         "    <Properties>",
         f'      <Property Id="Microsoft.VisualStudio.Code.Engine" Value="{_xml_escape(vscode_engine)}" />',
