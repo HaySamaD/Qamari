@@ -4,7 +4,7 @@
   <p><strong>A deep midnight-blue dark theme for Visual Studio Code with studio-calibrated multi-language semantic highlighting, available in Regular and Smart Italic variants.</strong></p>
 
   <p>
-    <img src="https://img.shields.io/badge/version-1.1.1-5ea8ff?style=flat-square" alt="Version" />
+    <img src="https://img.shields.io/badge/version-1.1.3-5ea8ff?style=flat-square" alt="Version" />
     <img src="https://img.shields.io/badge/VS%20Code-%5E1.80.0-c98eff?style=flat-square" alt="VS Code Version" />
     <img src="https://img.shields.io/badge/license-MIT-a9db70?style=flat-square" alt="License" />
   </p>
