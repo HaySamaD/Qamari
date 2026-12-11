@@ -7,6 +7,15 @@ import re
 import zipfile
 from pathlib import Path
 from xml.sax.saxutils import escape
+import xml.etree.ElementTree as ET
+BAD_URL_RE = re.compile(r"\[(" + "ht" + r"tps?://[^\]\s]+)\]\(\1\)")
+
+
+def _validate_xml_and_urls(label: str, text: str, parse_xml: bool = False) -> None:
+    if BAD_URL_RE.search(text):
+        raise ValueError(f"{label} contains corrupted Markdown-wrapped URLs.")
+    if parse_xml:
+        ET.fromstring(text)
 
 from src.generate import generate_all
 
@@ -93,7 +102,7 @@ def main() -> None:
 
     content_types = "\n".join([
         '<?xml version="1.0" encoding="utf-8"?>',
-        '<Types xmlns="[http://schemas.openxmlformats.org/package/2006/content-types](http://schemas.openxmlformats.org/package/2006/content-types)">',
+        '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">',
         '  <Default Extension=".json" ContentType="application/json"/>',
         '  <Default Extension=".png" ContentType="image/png"/>',
         '  <Default Extension=".svg" ContentType="image/svg+xml"/>',
@@ -106,7 +115,7 @@ def main() -> None:
 
     manifest = "\n".join([
         '<?xml version="1.0" encoding="utf-8"?>',
-        '<PackageManifest Version="2.0.0" xmlns="[http://schemas.microsoft.com/developer/vsx-schema/2011](http://schemas.microsoft.com/developer/vsx-schema/2011)">',
+        '<PackageManifest Version="2.0.0" xmlns="http://schemas.microsoft.com/developer/vsx-schema/2011">',
         "  <Metadata>",
         f'    <Identity Language="en-US" Id="{_xml_escape(name)}" Version="{_xml_escape(version)}" Publisher="{_xml_escape(publisher)}" />',
         f"    <DisplayName>{_xml_escape(display_name)}</DisplayName>",
@@ -156,6 +165,11 @@ def main() -> None:
         full_path = ROOT / rel
         if not full_path.is_file():
             raise FileNotFoundError(f"Missing required file for VSIX package: {rel}")
+
+    _validate_xml_and_urls("[Content_Types].xml", content_types, parse_xml=True)
+    _validate_xml_and_urls("extension.vsixmanifest", manifest, parse_xml=True)
+    _validate_xml_and_urls("package.json", (ROOT / "package.json").read_text(encoding="utf-8-sig"))
+    _validate_xml_and_urls("README.md", readme_text)
 
     print("==> Step 3: Packaging .vsix archive...")
     vsix_path = ROOT / f"{name}-{version}.vsix"

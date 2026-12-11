@@ -5,6 +5,12 @@ All notable changes to the **Qamari** theme will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.3] - 2026-12-11
+
+### Fixed
+- Repaired malformed XML namespace and manifest URLs in `build_vsix.py` and `package.json` that caused Marketplace upload error `TF400898`.
+- Added automated XML well-formedness and corrupted-URL validation inside `build_vsix.py` before packaging.
+
 ## [1.1.1] - 2026-12-10
 
 ### Added
@@ -46,6 +52,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Distinct colors for decorators, parameters, built-in types, custom classes, properties, numeric prefixes (`0x`, `0b`), and language constants.
 - Custom vector circular extension icon and standalone Python `.vsix` packager.
 
-[1.1.1]: [https://github.com/HaySamaD/Qamari/compare/v1.1.0...v1.1.1](https://github.com/HaySamaD/Qamari/compare/v1.1.0...v1.1.1)
-[1.1.0]: [https://github.com/HaySamaD/Qamari/compare/v1.0.0...v1.1.0](https://github.com/HaySamaD/Qamari/compare/v1.0.0...v1.1.0)
-[1.0.0]: [https://github.com/HaySamaD/Qamari/releases/tag/v1.0.0](https://github.com/HaySamaD/Qamari/releases/tag/v1.0.0)
+[1.1.3]: https://github.com/HaySamaD/Qamari/compare/v1.1.1...v1.1.3
+[1.1.1]: https://github.com/HaySamaD/Qamari/compare/v1.1.0...v1.1.1
+[1.1.0]: https://github.com/HaySamaD/Qamari/compare/v1.0.0...v1.1.0
+[1.0.0]: https://github.com/HaySamaD/Qamari/releases/tag/v1.0.0
